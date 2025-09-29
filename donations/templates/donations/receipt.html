@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donation Receipt</title>
+</head>
+<body>
+    <h1>🎉 Thank you for your donation!</h1>
+    <p><b>Donor:</b> {{ donation.donor_name }}</p>
+    <p><b>Campaign:</b> {{ campaign.title }}</p>
+    <p><b>NGO:</b> {{ campaign.ngo.name }}</p>
+    <p><b>Amount Donated:</b> {{ donation.amount }}</p>
+    <p><b>Date:</b> {{ donation.donated_on|date:"M d, Y H:i" }}</p>
+
+    <br>
+    <a href="{% url 'download_receipt' donation.id %}">⬇️ Download Receipt</a>
+    <br><br>
+    <a href="{% url 'campaign_list' %}">🔙 Back to Campaigns</a>
+</body>
+</html>
